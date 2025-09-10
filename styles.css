@@ -1,0 +1,169 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* Fundo escuro com degrade sutil */
+body {
+  background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #f1f1f1;
+}
+
+/* Container principal com efeito vidro escuro */
+.BaseQuiz {
+  width: 90%;
+  max-width: 360px;
+  background: rgba(31, 31, 46, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 30px 25px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Título */
+.BaseQuiz h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 24px;
+  color: #60a5fa; /* azul claro */
+}
+
+/* Pergunta */
+.Quiz h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #f1f1f1;
+}
+
+/* Botões */
+#botaoresposta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  background-color: #4f46e5;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #6366f1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Correto e Errado */
+.btn.correto {
+  background-color: #22c55e !important; /* verde sucesso */
+  color: #fff;
+}
+
+.btn.errado {
+  background-color: #ef4444 !important; /* vermelho erro */
+  color: #fff;
+}
+
+/* Próxima questão */
+#proximaquestao {
+  margin-top: 20px;
+  padding: 12px;
+  width: 100%;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: none;
+}
+
+#proximaquestao:hover {
+  background-color: #2563eb;
+}
+
+/* Resultado final */
+#ranking {
+  margin-top: 30px;
+  text-align: center;
+  display: none;
+}
+
+#ranking h3 {
+  font-size: 20px;
+  color: #93c5fd;
+}
+
+#ranking p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #e5e7eb;
+}
+
+/* Reiniciar botão */
+#reiniciarBtn {
+  margin-top: 20px;
+  padding: 10px 15px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+#reiniciarBtn:hover {
+  background-color: #059669;
+}
+
+/* Animação */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 400px) {
+  .BaseQuiz {
+    padding: 20px;
+  }
+
+  .btn,
+  #proximaquestao,
+  #reiniciarBtn {
+    font-size: 14px;
+  }
+}
