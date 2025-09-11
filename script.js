@@ -157,36 +157,76 @@ const perguntas = [
   }
 ];
 
+// Variáveis de controle
 let indiceAtual = 0;
 let pontuacao = 0;
+let indiceCorretoAtual = null; // índice correto após embaralhamento
 
+// Elementos do DOM
 const perguntaElemento = document.getElementById("question");
 const botoes = document.querySelectorAll(".btn");
 const proximaBtn = document.getElementById("proximaquestao");
 const rankingDiv = document.getElementById("ranking");
 
+// Função para embaralhar um array (Fisher-Yates)
+function embaralharArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+// Função para mostrar a pergunta atual com respostas embaralhadas
 function mostrarPergunta() {
   resetarEstado();
 
   const perguntaAtual = perguntas[indiceAtual];
+
+  // Criar uma cópia das respostas com índice original para saber qual é a correta após embaralhar
+  const alternativas = perguntaAtual.respostas.map((resposta, index) => ({
+    texto: resposta,
+    originalIndex: index,
+  }));
+
+  // Embaralhar as alternativas
+  embaralharArray(alternativas);
+
+  // Atualizar o índice correto após embaralhamento
+  indiceCorretoAtual = alternativas.findIndex(alt => alt.originalIndex === perguntaAtual.correta);
+
   perguntaElemento.textContent = perguntaAtual.pergunta;
 
+  // Atualizar os botões com as respostas embaralhadas e ativar o clique
   botoes.forEach((botao, index) => {
-    botao.textContent = perguntaAtual.respostas[index];
+    botao.textContent = alternativas[index].texto;
+    botao.disabled = false;
+    botao.classList.remove("correto", "errado");
+
     botao.onclick = () => selecionarResposta(index);
+    botao.style.display = "inline-block"; // garantir que os botões estejam visíveis
   });
+
+  proximaBtn.style.display = "none";
 }
 
-function selecionarResposta(respostaIndex) {
-  const correta = perguntas[indiceAtual].correta;
+// Função para resetar estados de botão
+function resetarEstado() {
+  botoes.forEach(botao => {
+    botao.disabled = false;
+    botao.classList.remove("correto", "errado");
+  });
+  proximaBtn.style.display = "none";
+}
 
-  if (respostaIndex === correta) {
+// Função chamada ao selecionar resposta
+function selecionarResposta(respostaIndex) {
+  if (respostaIndex === indiceCorretoAtual) {
     pontuacao++;
   }
 
   botoes.forEach((botao, index) => {
     botao.disabled = true;
-    if (index === correta) {
+    if (index === indiceCorretoAtual) {
       botao.classList.add("correto");
     } else if (index === respostaIndex) {
       botao.classList.add("errado");
@@ -196,14 +236,7 @@ function selecionarResposta(respostaIndex) {
   proximaBtn.style.display = "block";
 }
 
-function resetarEstado() {
-  botoes.forEach((botao) => {
-    botao.classList.remove("correto", "errado");
-    botao.disabled = false;
-  });
-  proximaBtn.style.display = "none";
-}
-
+// Evento do botão "Próxima pergunta"
 proximaBtn.onclick = () => {
   indiceAtual++;
   if (indiceAtual < perguntas.length) {
@@ -213,10 +246,11 @@ proximaBtn.onclick = () => {
   }
 };
 
+// Função para mostrar resultado final
 function mostrarResultadoFinal() {
   perguntaElemento.textContent = `Quiz finalizado! Você acertou ${pontuacao} de ${perguntas.length} perguntas.`;
 
-  botoes.forEach((botao) => {
+  botoes.forEach(botao => {
     botao.style.display = "none";
   });
 
@@ -226,8 +260,9 @@ function mostrarResultadoFinal() {
     <h3>Sua pontuação: ${pontuacao}</h3>
     <p>${pontuacao === perguntas.length ? "Parabéns! Você acertou tudo!" : "Boa tentativa! Tente novamente para melhorar."}</p>
   `;
+
   rankingDiv.style.display = "block";
 }
 
-// Inicializar o quiz
+// Inicializa o quiz
 mostrarPergunta();
